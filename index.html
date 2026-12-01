@@ -1,10 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Property Directory</title>
-
 
 <style>
     * {
@@ -14,18 +14,15 @@
         font-family: Arial, sans-serif;
     }
 
-
     body {
         background: #f4f6f9;
         padding: 20px;
     }
 
-
     .container {
         max-width: 900px;
         margin: auto;
     }
-
 
     .title {
         text-align: center;
@@ -33,11 +30,9 @@
         color: #2c3e50;
     }
 
-
     .search-box {
         margin-bottom: 20px;
     }
-
 
     input {
         width: 100%;
@@ -47,17 +42,23 @@
         font-size: 16px;
     }
 
+    /* RESPONSIVE GRID */
+    #records {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        align-items: stretch;
+    }
 
     .card {
         background: white;
         cursor: pointer;
         padding: 18px;
         border-radius: 12px;
-        margin-bottom: 15px;
         box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         transition: 0.3s;
+        min-width: 0;
     }
-
 
     .card:hover {
         transform: translateY(-2px);
@@ -69,26 +70,22 @@
         outline-offset: 3px;
     }
 
-
     .property {
         color: #2980b9;
         font-size: 18px;
         font-weight: bold;
     }
 
-
     .owner {
         margin-top: 8px;
         color: #555;
     }
-
 
     .id {
         margin-top: 5px;
         font-weight: bold;
         color: #27ae60;
     }
-
 
     .copy-btn {
         margin-top: 10px;
@@ -100,18 +97,17 @@
         cursor: pointer;
     }
 
-
     .copy-btn:hover {
         background: #217dbb;
     }
 </style>
 </head>
+
 <body>
 
-
 <div class="container">
-    <h1 class="title">Property Directory</h1>
 
+    <h1 class="title">Property Directory</h1>
 
     <div class="search-box">
         <input
@@ -122,75 +118,110 @@
         >
     </div>
 
-
     <div id="records"></div>
-</div>
-</div>
 
+</div>
 
 <script>
+
 // ============================================================
-// PROPERTY DATA: Add new properties here.
-// Keep each ID inside quotes so it remains a text value.
-// Owner is optional; omit it or use an empty string if unknown.
+// PROPERTY DATA
+// Add all future properties inside this array.
 // ============================================================
+
 const properties = [
+
     {
         property: "DRUGLAND",
         owner: "",
         id: "133070088"
     },
+
     {
         property: "NOTUN BARI",
         owner: "Santanu",
         id: "103698025"
     },
+
     {
         property: "NOTUN BARI",
         owner: "Atanu",
         id: "102112076"
     },
+
     {
         property: "PURANO BARI",
         owner: "Santanu",
         id: "133170055"
     },
+
     {
         property: "PURANO BARI",
         owner: "Moni Mohan",
         id: "133039340"
     }
+
 ];
 
-const PAYMENT_URL = "https://portal.wbsedcl.in/onlinepay/OnlineBillPay.jsp";
+// WBSEDCL PAYMENT PORTAL
+const PAYMENT_URL =
+"https://portal.wbsedcl.in/onlinepay/OnlineBillPay.jsp";
 
-// Build all property cards from the properties data array.
+
+// ============================================================
+// RENDER PROPERTY CARDS
+// ============================================================
+
 function renderCards() {
+
     const records = document.getElementById("records");
 
     records.innerHTML = properties.map((item, index) => `
+
         <div class="card"
              role="link"
              tabindex="0"
              data-index="${index}"
              onclick="openPayment(${index})"
              onkeydown="handleCardKeydown(event, ${index})">
-            <div class="property">${escapeHTML(item.property)}</div>
-            ${item.owner ? `<div class="owner">Owner: ${escapeHTML(item.owner)}</div>` : ""}
-            <div class="id">${escapeHTML(item.id)}</div>
+
+            <div class="property">
+                ${escapeHTML(item.property)}
+            </div>
+
+            ${item.owner ? `
+                <div class="owner">
+                    Owner: ${escapeHTML(item.owner)}
+                </div>
+            ` : ""}
+
+            <div class="id">
+                ${escapeHTML(item.id)}
+            </div>
+
             <button class="copy-btn"
                     type="button"
                     onclick="event.stopPropagation(); copyText('${escapeJS(item.id)}')">
+
                 Copy ID
+
             </button>
+
         </div>
+
     `).join("");
 
     filterCards();
+
 }
 
-// Escape text before inserting data into HTML.
+
+// ============================================================
+// HTML ESCAPING
+// ============================================================
+
 function escapeHTML(value) {
+
     return String(value).replace(/[&<>"']/g, character => ({
         "&": "&amp;",
         "<": "&lt;",
@@ -198,73 +229,157 @@ function escapeHTML(value) {
         '"': "&quot;",
         "'": "&#39;"
     })[character]);
+
 }
 
-// Escape an ID used inside a JavaScript string in the card button.
+
 function escapeJS(value) {
-    return String(value).replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/\r/g, "\\r").replace(/\n/g, "\\n");
+
+    return String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/'/g, "\\'")
+        .replace(/\r/g, "\\r")
+        .replace(/\n/g, "\\n");
+
 }
+
+
+// ============================================================
+// KEYBOARD SUPPORT
+// ============================================================
 
 function handleCardKeydown(event, index) {
+
     if (event.key === "Enter" || event.key === " ") {
+
         event.preventDefault();
         openPayment(index);
+
     }
+
 }
 
+
+// ============================================================
+// SEARCH FUNCTION
+// ============================================================
+
 function filterCards() {
-    const searchTerm = document.getElementById("search").value.toLowerCase();
+
+    const searchTerm =
+        document.getElementById("search").value.toLowerCase();
+
     const cards = document.querySelectorAll(".card");
 
     cards.forEach(card => {
+
         const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(searchTerm) ? "block" : "none";
+
+        card.style.display =
+            text.includes(searchTerm) ? "block" : "none";
+
     });
+
 }
+
+
+// ============================================================
+// OPEN PAYMENT PORTAL + AUTOMATIC ID COPY
+// ============================================================
 
 function openPayment(index) {
+
     const item = properties[index];
+
     if (!item) return;
 
-    // Open the payment portal directly from the user's click.
+    // Open payment portal in a new tab
     window.open(PAYMENT_URL, "_blank", "noopener");
+
+    // Automatically copy property ID
     copyText(item.id);
+
 }
+
+
+// ============================================================
+// COPY ID FUNCTION
+// ============================================================
 
 function copyText(text) {
+
     if (navigator.clipboard && window.isSecureContext) {
+
         navigator.clipboard.writeText(text)
-            .then(() => alert("ID copied: " + text + "\nPaste it on the WBSEDCL payment page using Ctrl+V."))
+
+            .then(() => {
+
+                alert(
+                    "ID copied: " + text +
+                    "\nPaste it on the WBSEDCL payment page using Ctrl+V."
+                );
+
+            })
+
             .catch(() => fallbackCopy(text));
+
     } else {
+
         fallbackCopy(text);
+
     }
+
 }
 
+
+// ============================================================
+// FALLBACK COPY FUNCTION
+// ============================================================
+
 function fallbackCopy(text) {
+
     const temporaryInput = document.createElement("textarea");
+
     temporaryInput.value = text;
+
     temporaryInput.style.position = "fixed";
     temporaryInput.style.opacity = "0";
+
     document.body.appendChild(temporaryInput);
+
     temporaryInput.select();
 
     try {
+
         const copied = document.execCommand("copy");
-        alert(copied
-            ? "ID copied: " + text + "\nPaste it using Ctrl+V."
-            : "Could not copy automatically. Please copy this ID: " + text);
+
+        alert(
+            copied
+                ? "ID copied: " + text +
+                  "\nPaste it using Ctrl+V."
+                : "Could not copy automatically. Please copy this ID: " + text
+        );
+
     } catch (error) {
+
         alert("Could not copy automatically. Please copy this ID: " + text);
+
     } finally {
+
         document.body.removeChild(temporaryInput);
+
     }
+
 }
 
-// Render the cards when the page loads.
-renderCards();
-</script>
 
+// ============================================================
+// INITIALIZE WEBSITE
+// ============================================================
+
+renderCards();
+
+</script>
 
 </body>
 </html>
