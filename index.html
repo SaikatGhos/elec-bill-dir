@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Property Directory</title>
+
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+
+    body {
+        background: #f4f6f9;
+        padding: 20px;
+    }
+
+
+    .container {
+        max-width: 900px;
+        margin: auto;
+    }
+
+
+    .title {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #2c3e50;
+    }
+
+
+    .search-box {
+        margin-bottom: 20px;
+    }
+
+
+    input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+    }
+
+
+    .card {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        transition: 0.3s;
+    }
+
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+
+    .property {
+        color: #2980b9;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+
+    .owner {
+        margin-top: 8px;
+        color: #555;
+    }
+
+
+    .id {
+        margin-top: 5px;
+        font-weight: bold;
+        color: #27ae60;
+    }
+
+
+    .copy-btn {
+        margin-top: 10px;
+        background: #3498db;
+        color: white;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+
+    .copy-btn:hover {
+        background: #217dbb;
+    }
+</style>
+</head>
+<body>
+
+
+<div class="container">
+    <h1 class="title">Property Directory</h1>
+
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="search"
+            placeholder="Search by property, owner, or ID..."
+            onkeyup="filterCards()"
+        >
+    </div>
+
+
+    <div id="records">
+
+
+        <div class="card">
+            <div class="property">DRUGLAND</div>
+            <div class="id">133070088</div>
+            <button class="copy-btn" onclick="copyText('133070088')">Copy ID</button>
+        </div>
+
+
+        <div class="card">
+            <div class="property">NOTUN BARI</div>
+            <div class="owner">Owner: Santanu</div>
+            <div class="id">103698025</div>
+            <button class="copy-btn" onclick="copyText('103698025')">Copy ID</button>
+        </div>
+
+
+        <div class="card">
+            <div class="property">NOTUN BARI</div>
+            <div class="owner">Owner: Atanu</div>
+            <div class="id">102112076</div>
+            <button class="copy-btn" onclick="copyText('102112076')">Copy ID</button>
+        </div>
+
+
+        <div class="card">
+            <div class="property">PURANO BARI</div>
+            <div class="owner">Owner: Santanu</div>
+            <div class="id">133170055</div>
+            <button class="copy-btn" onclick="copyText('133170055')">Copy ID</button>
+        </div>
+
+
+        <div class="card">
+            <div class="property">PURANO BARI</div>
+            <div class="owner">Owner: Moni Mohan</div>
+            <div class="id">133039340</div>
+            <button class="copy-btn" onclick="copyText('133039340')">Copy ID</button>
+        </div>
+
+
+    </div>
+</div>
+
+
+<script>
+function filterCards() {
+    let input = document.getElementById('search').value.toLowerCase();
+    let cards = document.querySelectorAll('.card');
+
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(input) ? 'block' : 'none';
+    });
+}
+
+
+function copyText(text) {
+    navigator.clipboard.writeText(text);
+    alert('Copied: ' + text);
+}
+</script>
+
+
+</body>
+</html>
